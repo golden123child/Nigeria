@@ -65,3 +65,9 @@
 .google-map iframe {
   background: #eef1f5;
 }
+
+/* Hero photo card (index) — real photo in place of the old device mockup */
+.hero-shot {
+  border-radius: 16px;
+  box-shadow: 0 30px 60px rgba(8, 20, 55, 0.35);
+}
