@@ -20,7 +20,7 @@ A colourful, professional **multi-page** site presenting Fieldwork Africa's **on
 python3 -m http.server 8080   # then open http://localhost:8080
 ```
 
-No build step — pure static HTML/CSS/JS. Fonts (Poppins, Open Sans), Chart.js, Themify icons and all 54 country flags are **self-hosted** — no CDN dependencies.
+No build step — pure static HTML/CSS/JS. Fonts (Source Serif 4 + Inter), Chart.js, Themify icons and all 54 country flags are **self-hosted** — no CDN dependencies. Photography: Pexels contributors & Fieldwork Africa.
 
 ## Editing content
 

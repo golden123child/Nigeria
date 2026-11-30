@@ -15,9 +15,10 @@
 ## Architecture
 - **Single source of truth: `js/data.js`** → `window.FWA_DATA` (panel figures, company facts, demographics, quality, FAQs, 54 countries, links, contact). ⚠️ `PLACEHOLDER`-marked values await official FWA figures — edit ONLY this file.
 - **Engine `js/fwa.js`**: counters (`data-fwa` + optional `data-fwa-decimals/-suffix/-plus`), text injection (`data-fwa-text`), join CTAs (`data-fwa-join` → `links.joinPanel`), FAQ builder (`data-faq="clients|panelists"`), chips (`data-chips`), quality grid (`data-quality`), coverage grid + filter (`data-coverage`), home flag preview (`data-cov-preview`), panel-vs-census table (`#pvCensusTable`), tabs, Chart.js charts, mobile nav, scroll reveals.
-- **Design system `css/fwa.css`**: white-first; brand red **#B7000C** (sampled from official logo), green #008751, amber #F9A825; Poppins/Open Sans **self-hosted** in `css/fonts/*.woff2` (no CDN anywhere).
+- **Design system `css/fwa.css` (v2 editorial)**: white-first, warm paper neutrals; brand red **#B7000C** (sampled from official logo), green #008751, amber #F9A825; type = **Source Serif 4** (display) + **Inter** (text/UI), self-hosted in `css/fonts/*.woff2` (no CDN anywhere).
 - **Real FWA logo**: `images/logo-mark.png` (nav + footer), `images/favicon.png`; extracted from fieldworkafrica.com's mark (source in `image-search/`).
 - **Flags**: `images/flags/*.svg` ×54 (from `flag-icons` npm, MIT) — no flagcdn dependency.
+- **Photography (real, not AI)**: `images/photo-hero-lagos.jpg` + `images/photo-market-women.jpg` + `images/photo-lagos-street.jpg` (Pexels contributors), `images/photo-field-interview.jpg` (Fieldwork Africa's own field photo). AI illustrations removed per client direction.
 - Charts: `js/vendor/chart.umd.js` 4.6.2 (animations disabled for stability). Icons: themify (`css/themify-icons.css` + `css/fonts/`).
 - No jQuery/Bootstrap/AOS — removed in the multi-page rebuild.
 
