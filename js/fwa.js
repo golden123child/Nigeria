@@ -252,12 +252,12 @@
       plugins: {
         legend: {
           position: 'bottom',
-          labels: { font: { family: "'Open Sans', sans-serif", size: 12 }, color: '#5B6B7C', usePointStyle: true, padding: 18 }
+          labels: { font: { family: "'Inter', sans-serif", size: 12 }, color: '#5B6B7C', usePointStyle: true, padding: 18 }
         },
         tooltip: {
           backgroundColor: '#0F172A', padding: 12, cornerRadius: 8,
-          titleFont: { family: "'Poppins', sans-serif", size: 12 },
-          bodyFont: { family: "'Open Sans', sans-serif", size: 12 }
+          titleFont: { family: "'Source Serif 4', serif", size: 12 },
+          bodyFont: { family: "'Inter', sans-serif", size: 12 }
         }
       }
     };
@@ -269,8 +269,8 @@
       data: { labels: labels, datasets: ds },
       options: chartOpts({
         scales: {
-          x: { grid: { display: false }, ticks: { font: { family: "'Open Sans', sans-serif", size: 12 }, color: '#5B6B7C' }, border: { color: '#E5EAF0' } },
-          y: { grid: { color: '#EEF2F6' }, border: { display: false }, ticks: { font: { family: "'Open Sans', sans-serif", size: 11 }, color: '#8B97A5', callback: function (v) { return v + '%'; } }, max: 40, beginAtZero: true }
+          x: { grid: { display: false }, ticks: { font: { family: "'Inter', sans-serif", size: 12 }, color: '#5B6B7C' }, border: { color: '#E5EAF0' } },
+          y: { grid: { color: '#EEF2F6' }, border: { display: false }, ticks: { font: { family: "'Inter', sans-serif", size: 11 }, color: '#8B97A5', callback: function (v) { return v + '%'; } }, max: 40, beginAtZero: true }
         }
       })
     });
@@ -297,8 +297,8 @@
       var rOpts = chartOpts({
         indexAxis: 'y',
         scales: {
-          x: { grid: { color: '#EEF2F6' }, border: { display: false }, ticks: { font: { family: "'Open Sans', sans-serif", size: 11 }, color: '#8B97A5', callback: function (v) { return v + '%'; } }, max: 40, beginAtZero: true },
-          y: { grid: { display: false }, ticks: { font: { family: "'Open Sans', sans-serif", size: 12 }, color: '#5B6B7C' }, border: { color: '#E5EAF0' } }
+          x: { grid: { color: '#EEF2F6' }, border: { display: false }, ticks: { font: { family: "'Inter', sans-serif", size: 11 }, color: '#8B97A5', callback: function (v) { return v + '%'; } }, max: 40, beginAtZero: true },
+          y: { grid: { display: false }, ticks: { font: { family: "'Inter', sans-serif", size: 12 }, color: '#5B6B7C' }, border: { color: '#E5EAF0' } }
         }
       });
       chartRegistry.push(new Chart(regionEl.getContext('2d'), {
