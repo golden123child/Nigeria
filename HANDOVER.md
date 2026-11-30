@@ -1,47 +1,44 @@
-# Handover — FWA Nigeria Online Panel Page
+# HANDOVER — Fieldwork Africa · Nigeria Online Panel
 
-**Deliverable:** `index.html` — a single, self-contained page serving two audiences:
-clients (panel book / feasibility) and panelists (join & earn → `https://panel.fieldworkafrica.com/`).
+**Multi-page static site** · branch `arena/2f0439b1-nigeria` · **LIVE: https://fwa-nigeria-panel.vercel.app**
 
-## File map
+## Pages
+| File | Purpose | data-page |
+|---|---|---|
+| `index.html` | Home — white hero, stat strip, market tiles, panel health, demographics tabs, why-grid, join band, coverage preview, client CTA, FAQ | `home` |
+| `panel-book.html` | Client panel book — 8 glance tiles, 4 charts, panel-vs-census table with index, targeting chips, 6-layer QA checklist, turnaround cards | `panel-book` |
+| `why-fwa.html` | Positioning — numbers band, 6 pillars, client/panelist split, 4-step process, compliance band | `why-fwa` |
+| `coverage.html` | 54-country grid with live search + region filter (flags self-hosted) | `coverage` |
+| `faq.html` | 12 FAQs split client/panelist | `faq` |
+| `contact.html` | Contact cards + request form (mailto composer, no backend) | `contact` |
 
-| File | Purpose |
-|---|---|
-| `index.html` | The Nigeria page (all 11 sections) |
-| `css/fwa.css` | Design system — colours, components, responsive rules |
-| `js/data.js` | ⭐ **Every number, FAQ, link & chip lives here** — edit this file only |
-| `js/fwa.js` | Rendering engine (counters, Chart.js, tabs, FAQ, JSON-LD) — no edits needed |
-| `js/vendor/`, `css/bootstrap|aos|themify`, `css/fonts/` | Local libraries — zero CDN dependency |
-| `images/` | AI-generated brand illustrations + favicon (fully owned, no licence risk) |
-| `template/` | Original "Small Apps" reference template (MIT — see `template/LICENSE`) |
-| `ROADMAP.md` | Plan & build log |
+## Architecture
+- **Single source of truth: `js/data.js`** → `window.FWA_DATA` (panel figures, company facts, demographics, quality, FAQs, 54 countries, links, contact). ⚠️ `PLACEHOLDER`-marked values await official FWA figures — edit ONLY this file.
+- **Engine `js/fwa.js`**: counters (`data-fwa` + optional `data-fwa-decimals/-suffix/-plus`), text injection (`data-fwa-text`), join CTAs (`data-fwa-join` → `links.joinPanel`), FAQ builder (`data-faq="clients|panelists"`), chips (`data-chips`), quality grid (`data-quality`), coverage grid + filter (`data-coverage`), home flag preview (`data-cov-preview`), panel-vs-census table (`#pvCensusTable`), tabs, Chart.js charts, mobile nav, scroll reveals.
+- **Design system `css/fwa.css`**: white-first; brand red **#B7000C** (sampled from official logo), green #008751, amber #F9A825; Poppins/Open Sans **self-hosted** in `css/fonts/*.woff2` (no CDN anywhere).
+- **Real FWA logo**: `images/logo-mark.png` (nav + footer), `images/favicon.png`; extracted from fieldworkafrica.com's mark (source in `image-search/`).
+- **Flags**: `images/flags/*.svg` ×54 (from `flag-icons` npm, MIT) — no flagcdn dependency.
+- Charts: `js/vendor/chart.umd.js` 4.6.2 (animations disabled for stability). Icons: themify (`css/themify-icons.css` + `css/fonts/`).
+- No jQuery/Bootstrap/AOS — removed in the multi-page rebuild.
 
-## Updating the numbers (when FWA supplies official figures)
+## Non-negotiables
+1. Every "Join the Panel" CTA → `https://panel.fieldworkafrica.com/` (via `data-fwa-join`; verified in QA on every page).
+2. Edit figures in `js/data.js` only — placeholders are realistic and user-approved.
+3. Keep fonts/flags/icons self-hosted (sandbox + production identical, zero CDN).
+4. White/light pages, red used as brand accent — per client direction (no red hero).
 
-Open `js/data.js` and replace the values marked `⚠️ PLACEHOLDER`:
+## Deploy (Vercel, git integration ACTIVE)
+- `git push origin arena/2f0439b1-nigeria` → preview auto-builds (framework preset: none → repo root is served statically; every page/asset path is repo-relative).
+- Promote to production: vercel connector `create_deployment {deployment_id: <latest READY dpl>, project: "fwa-nigeria-panel", team_id, target: "production"}` → verify `get_deployment` shows `readySubstate: PROMOTED`.
+- Project: `fwa-nigeria-panel` = `prj_xYGlxGQ8VETJvvdZCh7nH5GkXW8V` (team `team_Uqy7TXD7iEh5UnQpdbyRl2V7`).
+- Caveat: `ssoProtection=all_except_custom_domains` — anonymous viewers may hit a Vercel login wall until Deployment Protection is disabled in the dashboard; custom domains are exempt.
 
-- `panel.size`, `panel.activePct`, `panel.avgSurveysPerMonth`, `panel.avgCompletionRate` → hero + panel-health counters
-- `demographics.age/gender/region[].panel` → the red bars in the charts (census values are public reference data)
-- `demographics.devices.values` → device-mix donut
+## QA log (multi-page rebuild)
+- `node --check` fwa.js + data.js: OK.
+- Asset audit: all repo-relative refs on 6 pages resolve to real files.
+- jsdom functional suite (6 pages): PASS — nav active state ×6, join CTAs all correct (16 total), counters animate to exact FWA_DATA values, 12 FAQs, 20 chips, 6 quality cards, 54 coverage cards, 11 census table rows, charts register ×4, 0 JS errors.
+- Headless Chromium (1440px + 390px): 0 page errors on 6 pages; screenshots reviewed slice-by-slice — charts, flags, reveals, mobile nav (hamburger→X) all verified.
 
-No markup changes needed — the page re-renders automatically. Keep each array's sum at 100.
-
-## Non-negotiables baked in
-
-- **All 6 "Join the Panel" CTAs** point to `https://panel.fieldworkafrica.com/` (also enforced at runtime from `data.js → links.joinPanel`). To change the destination, edit `links.joinPanel` only.
-- Client CTAs point to `fieldworkafrica.com/contact`; footer contact matches the live site.
-
-## Deploy
-
-**LIVE:** https://fwa-nigeria-panel.vercel.app (production)
-**Latest branch:** https://fwa-nigeria-panel-git-arena-2f-39b82f-goldens-projects-f135555d.vercel.app
-
-**Auto-deploy is active:** every push to `arena/2f0439b1-nigeria` builds a preview automatically; production deploys are triggered via the Vercel connector (`create_deployment` with `deployment_id`) or from the dashboard. The project's Git integration is linked to `golden123child/Nigeria`.
-
-Note: the Vercel project has **Vercel Authentication** enabled for `*.vercel.app` URLs (default). To let stakeholders view without logging into Vercel, disable it under **Project → Settings → Deployment Protection**, or add a custom domain (custom domains are exempt).
-
-## QA performed
-
-- Functional (jsdom): counters, tabs, FAQ accordion, chips, JSON-LD generation — **0 JS errors**
-- Visual (headless Chromium): desktop 1440px + mobile 390px full-page screenshots reviewed section by section
-- Link audit: 6/6 join CTAs correct; all 13 local asset references resolve
+## Remaining
+- Swap PLACEHOLDER figures into `js/data.js` when FWA supplies official numbers.
+- Optional: custom domain (e.g. `nigeria.fieldworkafrica.com`) + disable Vercel auth wall.

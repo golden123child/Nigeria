@@ -1,237 +1,341 @@
-/* ============================================================
-   FIELDWORK AFRICA — NIGERIA PANEL PAGE
-   Rendering engine: all numbers come from js/data.js
-   ============================================================ */
+/* ============================================================================
+   FIELDWORK AFRICA — NIGERIA ONLINE PANEL
+   Shared engine for all pages. Reads everything from FWA_DATA (js/data.js).
+   ============================================================================ */
 (function () {
   'use strict';
-  var D = window.FWA_DATA;
-  var RED = '#C62828', GREEN = '#008751', AMBER = '#F9A825', SLATE = '#22303C';
-  var isTouch = window.matchMedia('(hover: none)').matches;
 
-  /* ---------- helper: format numbers ---------- */
-  function fmt(n, decimals) {
-    if (decimals > 0) return Number(n).toFixed(decimals);
-    return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  var D = window.FWA_DATA || {};
+  document.documentElement.classList.add('js');
+
+  /* ---------- helpers ---------------------------------------------------- */
+  function resolve(path) {
+    return path.split('.').reduce(function (o, k) { return o ? o[k] : undefined; }, D);
+  }
+  function fmtNum(v, dec) {
+    if (dec > 0) return v.toFixed(dec);
+    return Math.round(v).toLocaleString('en-US');
   }
 
-  /* ---------- animated counters ---------- */
-  function animateCount(el) {
-    var target = parseFloat(el.getAttribute('data-count-to'));
-    var decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
-    var suffix = el.getAttribute('data-suffix') || '';
-    var duration = 1600, start = null;
-    function step(ts) {
-      if (!start) start = ts;
-      var p = Math.min((ts - start) / duration, 1);
-      var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = fmt(target * eased, decimals) + suffix;
-      if (p < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-  var counted = new WeakSet();
-  function initCounters() {
-    var els = document.querySelectorAll('[data-count-to]');
-    if (!('IntersectionObserver' in window)) { els.forEach && els.forEach(function (e) { animateCount(e); }); return; }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting && !counted.has(en.target)) {
-          counted.add(en.target); animateCount(en.target); io.unobserve(en.target);
-        }
-      });
-    }, { threshold: 0.4 });
-    els.forEach(function (e) { io.observe(e); });
-  }
+  /* ---------- header: scrolled state ------------------------------------- */
+  var navWrap = document.getElementById('navWrap');
+  function onScroll() { if (navWrap) navWrap.classList.toggle('scrolled', window.scrollY > 10); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
-  /* ---------- sync data.js → DOM (single source of truth) ---------- */
-  function syncData() {
-    document.querySelectorAll('[data-fwa-join]').forEach(function (a) { a.href = D.links.joinPanel; });
-    // Counters read their values from data.js (single source of truth)
-    function getPath(path) {
-      return path.split('.').reduce(function (o, k) { return o == null ? undefined : o[k]; }, D);
-    }
-    document.querySelectorAll('[data-fwa]').forEach(function (el) {
-      var v = getPath(el.getAttribute('data-fwa'));
-      if (typeof v === 'number') el.setAttribute('data-count-to', v);
-    });
-  }
-
-  /* ---------- targeting chips ---------- */
-  function renderTargeting() {
-    var host = document.getElementById('targetingChips');
-    if (!host) return;
-    host.innerHTML = D.targeting.map(function (t) {
-      return '<span class="chip">' + t + '</span>';
-    }).join('');
-  }
-
-  /* ---------- FAQ + JSON-LD ---------- */
-  function renderFaq() {
-    var host = document.getElementById('faqList');
-    if (!host) return;
-    host.innerHTML = D.faq.map(function (f, i) {
-      return '<div class="faq-item" data-aos="fade-up" data-aos-delay="' + (i * 40 % 200) + '">' +
-        '<button class="faq-q" aria-expanded="false"><span>' + f.q + '</span><i class="ti-angle-down"></i></button>' +
-        '<div class="faq-a"><p>' + f.a + '</p></div></div>';
-    }).join('');
-    host.querySelectorAll('.faq-q').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var item = btn.parentElement, body = item.querySelector('.faq-a'), open = item.classList.contains('open');
-        host.querySelectorAll('.faq-item.open').forEach(function (o) {
-          o.classList.remove('open'); o.querySelector('.faq-a').style.maxHeight = null;
-          o.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
-        });
-        if (!open) {
-          item.classList.add('open'); body.style.maxHeight = body.scrollHeight + 'px';
-          btn.setAttribute('aria-expanded', 'true');
-        }
-      });
-    });
-    // JSON-LD
-    var ld = {
-      '@context': 'https://schema.org', '@type': 'FAQPage',
-      mainEntity: D.faq.map(function (f) {
-        return { '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } };
-      })
-    };
-    var el = document.getElementById('fwaJsonLd');
-    if (el) el.textContent = JSON.stringify(ld);
-  }
-
-  /* ---------- demographics insights per tab ---------- */
-  var INSIGHTS = {
-    age: [
-      'The panel skews <b>digitally active</b> — mirroring Nigeria\u2019s young, mobile-first population, with strong coverage of the 18\u201334 core consumer segment.',
-      'Older cohorts are deliberately boosted through <b>face-to-face recruitment</b> to keep 45+ targets reachable.'
-    ],
-    gender: [
-      'Gender balance is monitored every quarter and rebalanced through targeted top-up recruitment.',
-      'Quotas ensure your study can enforce <b>exact gender splits</b> where the research design requires it.'
-    ],
-    region: [
-      'Coverage spans all <b>six geopolitical zones</b>, weighted to population and connectivity — with South-West depth anchored by Lagos.',
-      'North-East and rural targets are supported with <b>face-to-face top-up sampling</b> where online incidence is low.'
-    ]
-  };
-  function renderInsights(tab) {
-    var host = document.getElementById('demoInsights');
-    if (!host) return;
-    host.innerHTML = INSIGHTS[tab].map(function (t) {
-      return '<div class="insight"><i class="ti-check-box"></i><p>' + t + '</p></div>';
-    }).join('');
-  }
-
-  /* ---------- charts ---------- */
-  Chart.defaults.font.family = "'Open Sans', sans-serif";
-  Chart.defaults.color = '#5E6B77';
-  // Guard for environments without ResizeObserver (embedded webviews etc.)
-  if (!window.ResizeObserver) {
-    window.ResizeObserver = function () {
-      this.observe = function () {}; this.unobserve = function () {}; this.disconnect = function () {};
-    };
-  }
-  var demoChart = null, deviceChart = null;
-
-  function renderDemoChart(tab) {
-    var data = D.demographics[tab];
-    var ctx = document.getElementById('demoChart');
-    if (!ctx) return;
-    var existing = (Chart.getChart && Chart.getChart(ctx)) || demoChart;
-    if (existing && existing.destroy) existing.destroy();
-    demoChart = null;
-    var cfg = {
-      type: 'bar',
-      data: {
-        labels: data.labels,
-        datasets: [
-          { label: 'FWA Panel', data: data.panel, backgroundColor: RED, borderRadius: 6, maxBarThickness: 26 },
-          { label: 'General Population', data: data.census, backgroundColor: GREEN, borderRadius: 6, maxBarThickness: 26 }
-        ]
-      },
-      options: {
-        indexAxis: 'y', responsive: true, maintainAspectRatio: false,
-        plugins: { legend: { display: false }, tooltip: { callbacks: { label: function (c) { return c.dataset.label + ': ' + c.parsed.x + '%'; } } } },
-        scales: {
-          x: { ticks: { callback: function (v) { return v + '%'; } }, grid: { color: '#EDF1EF' }, max: 40 },
-          y: { grid: { display: false }, ticks: { font: { weight: 600 } } }
-        }
-      }
-    };
-    var chart = new Chart(ctx, cfg);
-    demoChart = chart;
-    renderInsights(tab);
-  }
-
-  function renderDeviceChart() {
-    var ctx = document.getElementById('deviceChart');
-    if (!ctx) return;
-    var existing = Chart.getChart && Chart.getChart(ctx);
-    if (existing && existing.destroy) existing.destroy();
-    deviceChart = new Chart(ctx, {
-      type: 'doughnut',
-      data: {
-        labels: D.demographics.devices.labels,
-        datasets: [{
-          data: D.demographics.devices.values,
-          backgroundColor: [GREEN, RED, AMBER],
-          borderWidth: 3, borderColor: '#fff', hoverOffset: 6
-        }]
-      },
-      options: {
-        responsive: true, maintainAspectRatio: false, cutout: '62%',
-        plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, padding: 12 } } }
-      }
-    });
-  }
-
-  function initTabs() {
-    var tabs = document.querySelectorAll('.demo-tab');
-    tabs.forEach(function (t) {
-      t.addEventListener('click', function () {
-        tabs.forEach(function (x) { x.classList.remove('active'); x.setAttribute('aria-selected', 'false'); });
-        t.classList.add('active'); t.setAttribute('aria-selected', 'true');
-        renderDemoChart(t.getAttribute('data-tab'));
-      });
-    });
-    renderDemoChart('age');
-    renderDeviceChart();
-  }
-
-  /* ---------- mobile nav ---------- */
-  function initNav() {
-    var toggle = document.getElementById('navToggle'), links = document.getElementById('navLinks');
-    if (!toggle) return;
+  /* ---------- mobile nav -------------------------------------------------- */
+  var toggle = document.getElementById('navToggle');
+  var nav = document.getElementById('nav');
+  if (toggle && nav) {
     toggle.addEventListener('click', function () {
-      var open = links.classList.toggle('open');
+      var open = nav.classList.toggle('open');
+      toggle.classList.toggle('open', open);
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
-    links.querySelectorAll('a').forEach(function (a) {
-      a.addEventListener('click', function () { links.classList.remove('open'); });
+    nav.addEventListener('click', function (e) {
+      if (e.target.closest('a')) {
+        nav.classList.remove('open');
+        toggle.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
     });
-    // scrollspy
-    var sections = ['glance', 'demographics', 'why', 'methodology', 'coverage', 'faq'];
-    if ('IntersectionObserver' in window) {
-      var spy = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) {
-          if (en.isIntersecting) {
-            links.querySelectorAll('li').forEach(function (li) { li.classList.remove('active'); });
-            var li = links.querySelector('a[href="#' + en.target.id + '"]');
-            if (li) li.parentElement.classList.add('active');
-          }
+  }
+
+  /* ---------- active nav link --------------------------------------------- */
+  var page = document.body.getAttribute('data-page') || 'home';
+  document.querySelectorAll('.nav .nav-link[data-nav]').forEach(function (a) {
+    if (a.getAttribute('data-nav') === page) a.classList.add('active');
+  });
+
+  /* ---------- join-the-panel CTAs (hard requirement) ----------------------- */
+  document.querySelectorAll('[data-fwa-join]').forEach(function (a) {
+    a.setAttribute('href', (D.links && D.links.joinPanel) || '#');
+    a.setAttribute('target', '_blank');
+    a.setAttribute('rel', 'noopener');
+  });
+
+  /* ---------- footer year --------------------------------------------------- */
+  document.querySelectorAll('[data-fwa-year]').forEach(function (el) {
+    el.textContent = new Date().getFullYear();
+  });
+
+  /* ---------- animated counters: [data-fwa] --------------------------------- */
+  var counters = [];
+  document.querySelectorAll('[data-fwa]').forEach(function (el) {
+    var val = resolve(el.getAttribute('data-fwa'));
+    if (typeof val !== 'number') return;
+    var dec = parseInt(el.getAttribute('data-fwa-decimals') || '0', 10);
+    var suffix = el.getAttribute('data-fwa-suffix') || '';
+    var plus = el.hasAttribute('data-fwa-plus');
+    el.textContent = fmtNum(0, dec) + suffix + (plus ? '+' : '');
+    counters.push({ el: el, val: val, dec: dec, suffix: suffix, plus: plus, done: false });
+  });
+  function runCounter(c) {
+    var dur = 1400, t0 = null;
+    function tick(t) {
+      if (!t0) t0 = t;
+      var p = Math.min((t - t0) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      c.el.textContent = fmtNum(c.val * eased, c.dec) + c.suffix + (c.plus ? '+' : '');
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  if (counters.length && 'IntersectionObserver' in window) {
+    var cio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        counters.forEach(function (c) {
+          if (c.el === en.target && !c.done) { c.done = true; runCounter(c); }
         });
-      }, { rootMargin: '-45% 0px -50% 0px' });
-      sections.forEach(function (id) { var s = document.getElementById(id); if (s) spy.observe(s); });
+        cio.unobserve(en.target);
+      });
+    }, { threshold: 0.4 });
+    counters.forEach(function (c) { cio.observe(c.el); });
+  } else {
+    counters.forEach(function (c) { c.el.textContent = fmtNum(c.val, c.dec) + c.suffix + (c.plus ? '+' : ''); });
+  }
+
+  /* ---------- reveal on scroll ---------------------------------------------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var rio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); rio.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(function (el) { rio.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ---------- targeting chips ------------------------------------------------ */
+  document.querySelectorAll('[data-chips]').forEach(function (box) {
+    (D.targeting || []).forEach(function (t) {
+      var s = document.createElement('span');
+      s.className = 'chip';
+      s.innerHTML = '<i class="ti-check"></i>' + t;
+      box.appendChild(s);
+    });
+  });
+
+  /* ---------- quality checklist ------------------------------------------------ */
+  document.querySelectorAll('[data-quality]').forEach(function (box) {
+    (D.quality || []).forEach(function (q) {
+      var d = document.createElement('div');
+      d.className = 'check-item';
+      d.innerHTML = '<i class="ti-check-box"></i><div><strong>' + q.t + '</strong><span>' + q.d + '</span></div>';
+      box.appendChild(d);
+    });
+  });
+
+  /* ---------- FAQ accordion ------------------------------------------------------ */
+  document.querySelectorAll('[data-faq]').forEach(function (box) {
+    var list = box.getAttribute('data-faq') === 'panelists' ? (D.faqPanelists || []) : (D.faqClients || []);
+    list.forEach(function (f, i) {
+      var det = document.createElement('details');
+      det.className = 'faq-item';
+      if (i === 0) det.setAttribute('open', '');
+      det.innerHTML = '<summary><span>' + f.q + '</span><i class="ti-angle-down"></i></summary>' +
+                      '<div class="faq-a">' + f.a + '</div>';
+      box.appendChild(det);
+    });
+  });
+
+  /* ---------- coverage grid + filter --------------------------------------------- */
+  var covGrid = document.querySelector('[data-coverage]');
+  if (covGrid) {
+    var covInput = document.getElementById('covSearch');
+    var regionBtns = document.querySelectorAll('.region-btn');
+    var countEl = document.querySelector('[data-cov-count]');
+    var state = { q: '', region: 'All' };
+
+    function renderCoverage() {
+      var all = D.countries || [];
+      var q = state.q.trim().toLowerCase();
+      var list = all.filter(function (c) {
+        return (state.region === 'All' || c.region === state.region) &&
+               (!q || c.name.toLowerCase().indexOf(q) !== -1);
+      });
+      covGrid.innerHTML = '';
+      list.forEach(function (c) {
+        var a = document.createElement('a');
+        a.className = 'cov-card' + (c.featured ? ' featured' : '');
+        a.href = c.featured ? 'index.html' : (D.links ? D.links.contactMain : '#');
+        if (!c.featured) { a.target = '_blank'; a.rel = 'noopener'; }
+        a.innerHTML = '<img src="images/flags/' + c.code + '.svg" alt="' + c.name + ' flag" loading="lazy">' +
+                      '<span>' + c.name + '</span>';
+        covGrid.appendChild(a);
+      });
+      if (!list.length) {
+        covGrid.innerHTML = '<p class="cov-empty" style="display:block">No market matches your search — ask us about custom recruitment.</p>';
+      }
+      if (countEl) countEl.textContent = 'Showing ' + list.length + ' of ' + all.length + ' markets';
+    }
+    if (covInput) covInput.addEventListener('input', function () { state.q = this.value; renderCoverage(); });
+    regionBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        regionBtns.forEach(function (x) { x.classList.remove('active'); });
+        b.classList.add('active');
+        state.region = b.getAttribute('data-region') || 'All';
+        renderCoverage();
+      });
+    });
+    renderCoverage();
+  }
+
+  /* ---------- literal text injection: [data-fwa-text] ----------------------- */
+  document.querySelectorAll('[data-fwa-text]').forEach(function (el) {
+    var v = resolve(el.getAttribute('data-fwa'));
+    if (v !== undefined && v !== null) el.textContent = v;
+  });
+
+  /* ---------- panel vs census table (#pvCensusTable) ------------------------- */
+  var pv = document.getElementById('pvCensusTable');
+  if (pv && D.demographics) {
+    var tb = pv.querySelector('tbody');
+    function row(label, p, c, hl) {
+      var tr = document.createElement('tr');
+      if (hl) tr.className = 'hl';
+      var idx = c ? Math.round(p / c * 100) : 0;
+      tr.innerHTML = '<td>' + label + '</td>' +
+        '<td class="num">' + p + '%</td>' +
+        '<td><span class="pct-bar' + (hl ? '' : ' census') + '"><b style="width:' + Math.min(p * 2.5, 100) + '%"></b></span> <span style="font-size:.8rem;color:#8B97A5">' + c + '%</span></td>' +
+        '<td class="num">' + idx + '</td>';
+      tb.appendChild(tr);
+    }
+    var demo = D.demographics;
+    for (var i = 0; i < demo.age.labels.length; i++) {
+      var isCore = i === 1; /* 25-34 core consumer segment */
+      row('Age ' + demo.age.labels[i], demo.age.panel[i], demo.age.census[i], isCore);
+    }
+    for (var j = 0; j < demo.region.labels.length; j++) {
+      row(demo.region.labels[j], demo.region.panel[j], demo.region.census[j], j === 0);
     }
   }
 
-  /* ---------- boot ---------- */
-  document.addEventListener('DOMContentLoaded', function () {
-    syncData();
-    renderTargeting();
-    renderFaq();
-    initCounters();
-    initTabs();
-    initNav();
-    if (window.AOS) AOS.init({ duration: 700, easing: 'ease-out-cubic', once: true, disable: isTouch ? false : false });
+  /* ---------- coverage preview chips (home) ------------------------------------- */
+  var covPrev = document.querySelector('[data-cov-preview]');
+  if (covPrev) {
+    var PICK = ['ng', 'gh', 'ke', 'za', 'eg', 'ma', 'ci', 'tz'];
+    (D.countries || []).filter(function (c) { return PICK.indexOf(c.code) !== -1; })
+      .sort(function (a, b) { return PICK.indexOf(a.code) - PICK.indexOf(b.code); })
+      .forEach(function (c) {
+        var a = document.createElement('a');
+        a.className = 'chip';
+        a.href = 'coverage.html';
+        a.innerHTML = '<img src="images/flags/' + c.code + '.svg" alt="" style="width:24px;height:18px;object-fit:cover;border-radius:3px;box-shadow:0 1px 2px rgba(15,23,42,.2)" loading="lazy">' + c.name;
+        covPrev.appendChild(a);
+      });
+  }
+
+  /* ---------- demographics tabs ----------------------------------------------------- */
+  var tabBtns = document.querySelectorAll('.tab-btn[data-tab]');
+  var chartRegistry = [];
+  tabBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      tabBtns.forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      document.querySelectorAll('.tab-pane').forEach(function (p) { p.classList.remove('active'); });
+      var pane = document.getElementById('tab-' + btn.getAttribute('data-tab'));
+      if (pane) pane.classList.add('active');
+      setTimeout(function () { chartRegistry.forEach(function (ch) { try { ch.resize(); } catch (e) {} }); }, 80);
+    });
   });
+
+  /* ---------- charts ------------------------------------------------------------------ */
+  function chartOpts(extra) {
+    var o = {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: false,
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: { font: { family: "'Open Sans', sans-serif", size: 12 }, color: '#5B6B7C', usePointStyle: true, padding: 18 }
+        },
+        tooltip: {
+          backgroundColor: '#0F172A', padding: 12, cornerRadius: 8,
+          titleFont: { family: "'Poppins', sans-serif", size: 12 },
+          bodyFont: { family: "'Open Sans', sans-serif", size: 12 }
+        }
+      }
+    };
+    return Object.assign(o, extra || {});
+  }
+  function makeBar(ctx, labels, ds) {
+    return new Chart(ctx, {
+      type: 'bar',
+      data: { labels: labels, datasets: ds },
+      options: chartOpts({
+        scales: {
+          x: { grid: { display: false }, ticks: { font: { family: "'Open Sans', sans-serif", size: 12 }, color: '#5B6B7C' }, border: { color: '#E5EAF0' } },
+          y: { grid: { color: '#EEF2F6' }, border: { display: false }, ticks: { font: { family: "'Open Sans', sans-serif", size: 11 }, color: '#8B97A5', callback: function (v) { return v + '%'; } }, max: 40, beginAtZero: true }
+        }
+      })
+    });
+  }
+  function makeDoughnut(ctx, labels, values, colors) {
+    return new Chart(ctx, {
+      type: 'doughnut',
+      data: {
+        labels: labels.map(function (l, i) { return l + ' — ' + values[i] + '%'; }),
+        datasets: [{ data: values, backgroundColor: colors, borderColor: '#fff', borderWidth: 3, hoverOffset: 8 }]
+      },
+      options: chartOpts({ cutout: '62%' })
+    });
+  }
+  if (window.Chart) {
+    var DEM = D.demographics || {};
+    var ageEl = document.getElementById('chartAge');
+    if (ageEl) chartRegistry.push(makeBar(ageEl.getContext('2d'), DEM.age.labels, [
+      { label: 'FWA Panel', data: DEM.age.panel, backgroundColor: '#B7000C', borderRadius: 6, maxBarThickness: 44 },
+      { label: 'Census (18+)', data: DEM.age.census, backgroundColor: '#008751', borderRadius: 6, maxBarThickness: 44 }
+    ]));
+    var regionEl = document.getElementById('chartRegion');
+    if (regionEl) {
+      var rOpts = chartOpts({
+        indexAxis: 'y',
+        scales: {
+          x: { grid: { color: '#EEF2F6' }, border: { display: false }, ticks: { font: { family: "'Open Sans', sans-serif", size: 11 }, color: '#8B97A5', callback: function (v) { return v + '%'; } }, max: 40, beginAtZero: true },
+          y: { grid: { display: false }, ticks: { font: { family: "'Open Sans', sans-serif", size: 12 }, color: '#5B6B7C' }, border: { color: '#E5EAF0' } }
+        }
+      });
+      chartRegistry.push(new Chart(regionEl.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: DEM.region.labels,
+          datasets: [
+            { label: 'FWA Panel', data: DEM.region.panel, backgroundColor: '#B7000C', borderRadius: 6, maxBarThickness: 22 },
+            { label: 'Census', data: DEM.region.census, backgroundColor: '#008751', borderRadius: 6, maxBarThickness: 22 }
+          ]
+        },
+        options: rOpts
+      }));
+    }
+    var genderEl = document.getElementById('chartGender');
+    if (genderEl) chartRegistry.push(makeDoughnut(genderEl.getContext('2d'), DEM.gender.labels, DEM.gender.panel, ['#B7000C', '#008751']));
+    var devEl = document.getElementById('chartDevices');
+    if (devEl) chartRegistry.push(makeDoughnut(devEl.getContext('2d'), DEM.devices.labels, DEM.devices.values, ['#B7000C', '#008751', '#F9A825']));
+  }
+
+  /* ---------- contact form (mailto composer, no backend needed) -------------------------- */
+  var form = document.getElementById('contactForm');
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var g = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
+      var subject = 'Nigeria panel enquiry — ' + (g('f-need') || 'general') + ' (' + (g('f-company') || 'new client') + ')';
+      var body = 'Name: ' + g('f-name') +
+        '\nEmail: ' + g('f-email') +
+        '\nCompany: ' + g('f-company') +
+        '\nInterest: ' + g('f-need') +
+        '\n\nMessage:\n' + g('f-message');
+      window.location.href = 'mailto:' + D.contact.email +
+        '?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(body);
+      var note = document.getElementById('formDone');
+      if (note) note.style.display = 'block';
+    });
+  }
 })();
