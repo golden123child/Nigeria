@@ -48,3 +48,13 @@
 ## Remaining
 - Swap PLACEHOLDER figures into `js/data.js` when FWA supplies official numbers.
 - Optional: custom domain (e.g. `nigeria.fieldworkafrica.com`) + disable Vercel auth wall.
+
+## African Panel — second site (separate Vercel project)
+- Built strictly from the user's Google Drive template (small-apps/"Small Apps" by Themefisher): google_drive/{index,about,blog,blog-single,contact}.html + style.css/script.js; asset folders (css/js/images/plugins) completed from upstream theme (verified same edition — CSS identical).
+- Lives in african-panel/ (repo subfolder) → Vercel project african-panel (prj_iUdZ5Nb59FmI8igcSsitrwqcAk1D, rootDirectory=african-panel, linked to golden123child/Nigeria). Separate site from fwa-nigeria-panel.
+- Brand: African Panel (user-confirmed). Logo: official FW mark from portal zip → images/logo.png, logo-alt.png, favicon. CTAs → https://panel.fieldworkafrica.com/ (target _blank). Verified socials: facebook.com/fieldworkafrica, twitter + instagram /fieldworkafrica.
+- Copy fully rewritten (no Lorem/demo): hero "Hear Directly from the African Consumer"; About = African Panel; blog→Insights with 8 real article teasers + long-form article "What makes a good online panel in Africa?"; contact = real phone/email/Lagos + OpenStreetMap embed (no API key).
+- Template artifacts removed: rocket-loader script-type mangling, Google Maps API, Themefisher/Themewagon credits, demo video, generator metas, "Featured In" Forbes logos → "Where We Work" cities.
+- Fonts self-hosted (css/fonts.css, fonts/ Lora+OpenSans woff2) — removed Google Fonts @import; zero third-party requests.
+- QA: Chromium 0 errors ×5 pages, desktop+mobile screenshots reviewed (ap-*.png).
+- Vercel gotcha: API-created projects miss a push that happened before creation — push AFTER project creation to trigger first build.
