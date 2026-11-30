@@ -1,0 +1,30 @@
+/*
+ * Site-specific refinements layered over the template.
+ * Keeps the original design language; tightens the hero, fits the
+ * new logo lockup, and polishes details.
+ */
+
+/* --- Hero: content sits close to the navbar, not floating in dead space --- */
+.gradient-banner { padding: 56px 0 150px; }
+.gradient-banner .container .row.align-items-center { align-items: flex-start !important; }
+@media (max-width: 767px) {
+  .gradient-banner { padding: 34px 0 120px; }
+}
+
+/* --- Navbar logo lockup (replaces the old 44px bare mark) --- */
+.main-nav .navbar-brand img {
+  height: 46px;
+  width: auto;
+}
+@media (max-width: 767px) {
+  .main-nav .navbar-brand img { height: 40px; }
+}
+
+/* --- Footer: white version of the lockup on the dark footer --- */
+.footer-main .block img { height: 46px; width: auto; }
+
+/* --- Hero photo card balance --- */
+.hero-shot { border-radius: 16px; }
+
+/* --- Buttons: slightly larger tap targets in hero --- */
+.gradient-banner .btn-main-md { padding: 15px 32px; }
