@@ -42,6 +42,7 @@
 - FAQ v2: 18 Qs (9 clients + 9 panelists in js/data.js), live search, audience pills w/ counts, per-item category tags, FAQPage JSON-LD, help band. Filters verified in Chromium (search "rewards" → 2 results; panelists pill → 9).
 - Home: FAQ section replaced by 4-step process rail + dual mini-CTA; hero raised (58px top padding), photo = photo-hero-abuja.jpg (Pexels, Abuja); join band photo = photo-market-trader.jpg.
 - Panel Book 02·Demographics: KPI strip (size/median age/female %/smartphone %), captioned chart cards, index badges (up/down) in census table.
+- Polish pass: hero tag removed (user), join photo = photo-join-man.jpg (Pexels, man on bench w/ phone), global img height:auto fix, :focus-visible outlines, prefers-reduced-motion support, injected back-to-top button (js/fwa.js), print stylesheet.
 
 ## Remaining
 - Swap PLACEHOLDER figures into `js/data.js` when FWA supplies official numbers.

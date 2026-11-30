@@ -54,6 +54,17 @@
     a.setAttribute('rel', 'noopener');
   });
 
+  /* ---------- back to top (injected, no markup needed) ----------------------- */
+  var toTop = document.createElement('button');
+  toTop.className = 'to-top';
+  toTop.setAttribute('aria-label', 'Back to top');
+  toTop.innerHTML = '<i class="ti-angle-up"></i>';
+  toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  document.body.appendChild(toTop);
+  window.addEventListener('scroll', function () {
+    toTop.classList.toggle('show', window.scrollY > 700);
+  }, { passive: true });
+
   /* ---------- footer year --------------------------------------------------- */
   document.querySelectorAll('[data-fwa-year]').forEach(function (el) {
     el.textContent = new Date().getFullYear();
