@@ -46,3 +46,91 @@
 
 /* --- Smooth in-page scrolling --- */
 html { scroll-behavior: smooth; }
+
+/* --- Where-we-work marquee (About) --- */
+.ap-marquee {
+  overflow: hidden;
+  padding: 10px 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+.ap-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: ap-scroll 32s linear infinite;
+}
+.ap-marquee:hover .ap-marquee-track { animation-play-state: paused; }
+@keyframes ap-scroll { to { transform: translateX(-50%); } }
+.ap-city {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-right: 16px;
+  padding: 13px 24px;
+  background: #fff;
+  border-radius: 45px;
+  box-shadow: 0 8px 22px rgba(29, 60, 95, .09);
+  font-weight: 700;
+  color: #1d3c5f;
+  white-space: nowrap;
+  font-size: 1.05rem;
+}
+.ap-city i { color: #B7000C; font-size: 1.1rem; }
+
+/* --- Payout chips --- */
+.ap-pay {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 20px;
+  margin: 0 8px 10px 0;
+  background: #fff;
+  border: 2px solid rgba(183, 0, 12, .22);
+  border-radius: 45px;
+  font-weight: 700;
+  color: #1d3c5f;
+}
+.ap-pay i { color: #B7000C; font-size: 1.1rem; }
+
+/* --- About stat tiles --- */
+.ap-stat {
+  height: 100%;
+  padding: 34px 18px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(29, 60, 95, .08);
+}
+.ap-stat i { font-size: 2.3rem; color: #B7000C; }
+.ap-stat h4 { margin: 14px 0 6px; color: #1d3c5f; font-weight: 700; }
+.ap-stat p { margin: 0; color: #5a6f87; }
+
+/* --- Panelist FAQ --- */
+.ap-faq {
+  background: #fff;
+  border-radius: 12px;
+  border-left: 4px solid #B7000C;
+  box-shadow: 0 8px 24px rgba(29, 60, 95, .07);
+  padding: 20px 28px;
+  margin-bottom: 16px;
+}
+.ap-faq summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: #1d3c5f;
+  font-size: 1.05rem;
+  list-style: none;
+  position: relative;
+  padding-right: 30px;
+}
+.ap-faq summary::-webkit-details-marker { display: none; }
+.ap-faq summary::after {
+  content: '+';
+  position: absolute;
+  right: 0;
+  top: -2px;
+  font-size: 1.5rem;
+  color: #B7000C;
+  font-weight: 400;
+}
+.ap-faq[open] summary::after { content: '\2013'; }
+.ap-faq p { margin: 14px 0 0; color: #5a6f87; }
