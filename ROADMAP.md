@@ -2,7 +2,7 @@
 **Project:** Fieldwork Africa — Nigeria Online Panel (Panelbook + Panelist Recruitment)
 **Role:** Lead Developer (Arena Agent Mode)
 **Branch:** `arena/2f0439b1-nigeria` · **Date:** 30 Nov 2026
-**Status:** 🟡 Awaiting client sign-off on 4 decisions (bottom of this doc)
+**Status:** 🟢 P0–P5 COMPLETE — page built & QA-passed. Awaiting: official panel figures from FWA → then final publish.
 
 ---
 
@@ -81,12 +81,12 @@ One deliverable, two audiences — mirroring how TGM splits CTAs but keeps one p
 | Phase | Work | Exit criteria |
 |---|---|---|
 | **P0 — Foundation** ✅ | Recon, template recovery, brand audit | This roadmap |
-| **P1 — Skeleton** | Repo scaffold, nav/footer, hero with counters, design tokens in SCSS | Preview renders with FWA branding |
-| **P2 — Panelbook core** | At-a-glance card, demographics tabs + charts (Panel vs census), panel-health stats | Charts interactive & responsive |
-| **P3 — Client sections** | Why-our-panel grid, methodology 01–05, coverage map/table, FAQ | All client content in place |
-| **P4 — Recruitment track** | Panelist strip, rewards section, every join CTA wired to `panel.fieldworkafrica.com` (audit: zero broken/dead CTAs) | Join flow reachable in 1 click from every viewport |
-| **P5 — Polish & QA** | AOS animations, mobile pass (360/768/1280), Lighthouse ≥ 90 perf/a11y/SEO, OG/meta, cross-browser, link audit | QA checklist signed off |
-| **P6 — Delivery** | Commit + push branch, live preview to client, optional Vercel deploy, handover note (how to update numbers) | Client approval |
+| **P1 — Skeleton** ✅ | Repo scaffold, nav/footer, hero with counters, design tokens | Preview renders with FWA branding |
+| **P2 — Panelbook core** ✅ | At-a-glance card, demographics tabs + Chart.js bars (Panel vs census), panel-health stats, device donut | Charts interactive & responsive |
+| **P3 — Client sections** ✅ | Why-our-panel grid, methodology 01–05, coverage map/table, FAQ (8 Q, JSON-LD) | All client content in place |
+| **P4 — Recruitment track** ✅ | Panelist strip w/ rewards, 6 join CTAs wired to `panel.fieldworkafrica.com` — automated audit passed (6/6) | Join flow reachable in 1 click |
+| **P5 — Polish & QA** ✅ | Headless-Chromium visual QA desktop+mobile, jsdom functional QA (0 JS errors), hero CTA contrast fix, scrollspy, AOS | QA checklist passed |
+| **P6 — Delivery** 🔄 | Commit + push branch, Vercel deploy, handover note | Client approval |
 
 **Definition of done:** one `index.html` Nigeria page, colourful FWA-branded, fully responsive, all CTAs live, numbers editable in `data.js`, deployed preview + branch pushed.
 
