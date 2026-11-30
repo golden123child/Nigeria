@@ -56,6 +56,7 @@ window.FWA_DATA = {
      adult (18+) distribution derived from Worldometers age structure.
      Every array sums to 100. Replace panel[] with official FWA splits. */
   demographics: {
+    medianAgePanel: 31,          // PLACEHOLDER — median age of panelists
     age: {
       labels: ["18–24", "25–34", "35–44", "45–54", "55+"],
       panel:  [26, 31, 22, 13, 8],          // ⚠️ PLACEHOLDER — sums to 100
@@ -120,6 +121,18 @@ window.FWA_DATA = {
     {
       q: "Which targeting variables are available?",
       a: "Standard profiling covers age, gender, state and city, geopolitical zone, urban/rural location, socio-economic class, education, employment and household income — plus mobile network operator and banking/fintech usage. Custom profile questions can be added per study."
+    },
+    {
+      q: "How is pricing structured?",
+      a: "Pricing depends on audience, incidence rate, questionnaire length and sample size. You receive a transparent, line-itemed proposal — recruitment, incentives, fieldwork and data processing — with no hidden fees. Indicative rate cards are included in the panel book."
+    },
+    {
+      q: "Why not just use social media or opt-in web sample?",
+      a: "Social audiences are not research panels: they are unverified, unprofiled and demographically skewed. Our panel is double opt-in, deeply profiled and continuously quality-checked, so your quotas land on target and your data stands up to scrutiny."
+    },
+    {
+      q: "What documentation do you provide for compliance or procurement?",
+      a: "On request we provide sampling notes, methodology statements, ESOMAR-aligned quality documentation and data processing agreements compliant with the Nigeria Data Protection Act and GDPR principles — ready for procurement and legal review."
     }
   ],
   faqPanelists: [
@@ -146,6 +159,18 @@ window.FWA_DATA = {
     {
       q: "Can I leave the panel at any time?",
       a: "Yes. Membership is voluntary and you can opt out at any time — from any survey invitation, your panel account, or by contacting our team. Leaving the panel never affects your already-earned rewards."
+    },
+    {
+      q: "Who can join the panel?",
+      a: "Anyone living in Nigeria aged 18 or over with a smartphone or computer and internet access can register. We welcome members from every state, background and language group — the more representative the panel, the better the research."
+    },
+    {
+      q: "How long does a survey take?",
+      a: "Most surveys take between 5 and 15 minutes. The estimated completion time is always shown in the invitation before you start, and most surveys can be paused and resumed on your device."
+    },
+    {
+      q: "What if I'm screened out of a survey?",
+      a: "Some studies only need specific profiles, so short screening questions come first. If you don't qualify, you are moved straight on to the next available survey — you never spend long on a survey you cannot complete."
     }
   ],
 

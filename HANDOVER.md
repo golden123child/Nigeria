@@ -9,7 +9,7 @@
 | `panel-book.html` | Client panel book — 8 glance tiles, 4 charts, panel-vs-census table with index, targeting chips, 6-layer QA checklist, turnaround cards | `panel-book` |
 | `why-fwa.html` | Positioning — numbers band, 6 pillars, client/panelist split, 4-step process, compliance band | `why-fwa` |
 | `coverage.html` | 54-country grid with live search + region filter (flags self-hosted) | `coverage` |
-| `faq.html` | 12 FAQs split client/panelist | `faq` |
+| `faq.html` | 18 FAQs, live search + audience pills, help band, FAQ JSON-LD | `faq` |
 | `contact.html` | Contact cards + request form (mailto composer, no backend) | `contact` |
 
 ## Architecture
@@ -39,6 +39,9 @@
 - Asset audit: all repo-relative refs on 6 pages resolve to real files.
 - jsdom functional suite (6 pages): PASS — nav active state ×6, join CTAs all correct (16 total), counters animate to exact FWA_DATA values, 12 FAQs, 20 chips, 6 quality cards, 54 coverage cards, 11 census table rows, charts register ×4, 0 JS errors.
 - Headless Chromium (1440px + 390px): 0 page errors on 6 pages; screenshots reviewed slice-by-slice — charts, flags, reveals, mobile nav (hamburger→X) all verified.
+- FAQ v2: 18 Qs (9 clients + 9 panelists in js/data.js), live search, audience pills w/ counts, per-item category tags, FAQPage JSON-LD, help band. Filters verified in Chromium (search "rewards" → 2 results; panelists pill → 9).
+- Home: FAQ section replaced by 4-step process rail + dual mini-CTA; hero raised (58px top padding), photo = photo-hero-abuja.jpg (Pexels, Abuja); join band photo = photo-market-trader.jpg.
+- Panel Book 02·Demographics: KPI strip (size/median age/female %/smartphone %), captioned chart cards, index badges (up/down) in census table.
 
 ## Remaining
 - Swap PLACEHOLDER figures into `js/data.js` when FWA supplies official numbers.

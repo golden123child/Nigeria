@@ -63,6 +63,8 @@
   var counters = [];
   document.querySelectorAll('[data-fwa]').forEach(function (el) {
     var val = resolve(el.getAttribute('data-fwa'));
+    var arrIdx = el.getAttribute('data-fwa-array');
+    if (arrIdx !== null && Array.isArray(val)) val = val[parseInt(arrIdx, 10)];
     if (typeof val !== 'number') return;
     var dec = parseInt(el.getAttribute('data-fwa-decimals') || '0', 10);
     var suffix = el.getAttribute('data-fwa-suffix') || '';
@@ -131,16 +133,62 @@
 
   /* ---------- FAQ accordion ------------------------------------------------------ */
   document.querySelectorAll('[data-faq]').forEach(function (box) {
-    var list = box.getAttribute('data-faq') === 'panelists' ? (D.faqPanelists || []) : (D.faqClients || []);
-    list.forEach(function (f, i) {
-      var det = document.createElement('details');
-      det.className = 'faq-item';
-      if (i === 0) det.setAttribute('open', '');
-      det.innerHTML = '<summary><span>' + f.q + '</span><i class="ti-angle-down"></i></summary>' +
-                      '<div class="faq-a">' + f.a + '</div>';
-      box.appendChild(det);
+    var kind = box.getAttribute('data-faq');
+    var lists = kind === 'all'
+      ? [{ cat: 'clients', items: D.faqClients || [] }, { cat: 'panelists', items: D.faqPanelists || [] }]
+      : [{ cat: kind, items: kind === 'panelists' ? (D.faqPanelists || []) : (D.faqClients || []) }];
+    lists.forEach(function (grp) {
+      grp.items.forEach(function (f, i) {
+        var det = document.createElement('details');
+        det.className = 'faq-item';
+        det.setAttribute('data-cat', grp.cat);
+        if (kind === 'all' ? (grp.cat === 'clients' && i === 0) : i === 0) det.setAttribute('open', '');
+        det.innerHTML = '<summary><span>' + f.q + '</span><i class="ti-angle-down"></i></summary>' +
+                        '<div class="faq-a"><span class="faq-tag ' + grp.cat + '">' + (grp.cat === 'clients' ? 'For clients' : 'For panelists') + '</span>' + f.a + '</div>';
+        box.appendChild(det);
+      });
     });
   });
+
+  /* ---------- FAQ live search + category pills (faq.html) ------------------------- */
+  var faqSearch = document.getElementById('faqSearch');
+  if (faqSearch) {
+    var faqState = { q: '', cat: 'all' };
+    var faqItems = document.querySelectorAll('.faq-wrap .faq-item');
+    var faqEmpty = document.getElementById('faqEmpty');
+    var faqResult = document.getElementById('faqResult');
+    var pills = document.querySelectorAll('.faq-pill');
+    var cats = { all: 0, clients: 0, panelists: 0 };
+    faqItems.forEach(function (it) {
+      var c = it.getAttribute('data-cat');
+      cats.all++; cats[c]++;
+      it._q = (it.querySelector('summary span').textContent + ' ' + it.querySelector('.faq-a').textContent).toLowerCase();
+    });
+    pills.forEach(function (p) {
+      var b = p.querySelector('.faq-count');
+      if (b) b.textContent = cats[p.getAttribute('data-cat')] || 0;
+      p.addEventListener('click', function () {
+        pills.forEach(function (x) { x.classList.remove('active'); });
+        p.classList.add('active');
+        faqState.cat = p.getAttribute('data-cat');
+        applyFaqFilter();
+      });
+    });
+    function applyFaqFilter() {
+      var q = faqState.q.trim().toLowerCase();
+      var shown = 0;
+      faqItems.forEach(function (it) {
+        var ok = (faqState.cat === 'all' || it.getAttribute('data-cat') === faqState.cat) &&
+                 (!q || it._q.indexOf(q) !== -1);
+        it.style.display = ok ? '' : 'none';
+        if (ok) shown++;
+      });
+      if (faqEmpty) faqEmpty.style.display = shown ? 'none' : 'block';
+      if (faqResult) faqResult.textContent = shown + ' of ' + faqItems.length + ' questions';
+    }
+    faqSearch.addEventListener('input', function () { faqState.q = this.value; applyFaqFilter(); });
+    applyFaqFilter();
+  }
 
   /* ---------- coverage grid + filter --------------------------------------------- */
   var covGrid = document.querySelector('[data-coverage]');
@@ -198,10 +246,11 @@
       var tr = document.createElement('tr');
       if (hl) tr.className = 'hl';
       var idx = c ? Math.round(p / c * 100) : 0;
+      var cls = idx >= 110 ? ' up' : (idx <= 90 ? ' down' : '');
       tr.innerHTML = '<td>' + label + '</td>' +
         '<td class="num">' + p + '%</td>' +
-        '<td><span class="pct-bar' + (hl ? '' : ' census') + '"><b style="width:' + Math.min(p * 2.5, 100) + '%"></b></span> <span style="font-size:.8rem;color:#8B97A5">' + c + '%</span></td>' +
-        '<td class="num">' + idx + '</td>';
+        '<td><span class="pct-bar' + (hl ? '' : ' census') + '"><b style="width:' + Math.min(p * 2.5, 100) + '%"></b></span> <span style="font-size:.8rem;color:#8B93A0">' + c + '%</span></td>' +
+        '<td class="num"><span class="idx' + cls + '">' + idx + '</span></td>';
       tb.appendChild(tr);
     }
     var demo = D.demographics;

@@ -82,7 +82,7 @@
     </section>
 
     <!-- ===== DEMOGRAPHICS DEEP-DIVE ===== -->
-    <section class="section bg-soft">
+    <section class="section bg-soft" id="demographics">
       <div class="container">
         <div class="sec-head left reveal">
           <span class="eyebrow">02 · Demographics</span>
@@ -90,34 +90,57 @@
           <p class="lead" style="max-width:640px">Panel composition compared with Nigeria's adult (18+) population — the deliberate over-indexes that make quotas easy and niches reachable.</p>
         </div>
 
-        <div class="grid grid-2" style="align-items:stretch">
-          <div class="chart-box reveal" style="max-width:none;margin:0">
-            <span class="chart-cap">Age structure</span>
-            <div class="chart-h"><canvas id="chartAge"></canvas></div>
+        <div class="kpi-strip reveal">
+          <div class="kpi"><b data-fwa="panel.size" data-fwa-plus>65,000+</b><span>verified panelists</span></div>
+          <div class="kpi"><b><span data-fwa="demographics.medianAgePanel">31</span> yrs</b><span>median panelist age</span></div>
+          <div class="kpi"><b><span data-fwa="demographics.gender.panel" data-fwa-array="1">46</span>%</b><span>female panelists</span></div>
+          <div class="kpi"><b><span data-fwa="demographics.devices.values" data-fwa-array="0">82</span>%</b><span>answer on smartphones</span></div>
+        </div>
+
+        <div class="chart-card reveal">
+          <div class="chart-head">
+            <span class="cap">Age structure — panel vs census</span>
+            <span class="note">Adult 18+ population, Worldometers-derived census</span>
           </div>
-          <div class="chart-box reveal d1" style="max-width:none;margin:0">
-            <span class="chart-cap">Geopolitical zones</span>
-            <div class="chart-h"><canvas id="chartRegion"></canvas></div>
-          </div>
-          <div class="chart-box reveal" style="max-width:none;margin:0">
-            <span class="chart-cap">Gender</span>
+          <div class="chart-h"><canvas id="chartAge"></canvas></div>
+        </div>
+
+        <div class="chart-duo">
+          <div class="chart-card reveal">
+            <div class="chart-head">
+              <span class="cap">Gender split</span>
+              <span class="note">Balanced for quota efficiency</span>
+            </div>
             <div class="chart-h"><canvas id="chartGender"></canvas></div>
           </div>
-          <div class="chart-box reveal d1" style="max-width:none;margin:0">
-            <span class="chart-cap">Devices</span>
+          <div class="chart-card reveal d1">
+            <div class="chart-head">
+              <span class="cap">Devices used</span>
+              <span class="note">Every survey is mobile-first</span>
+            </div>
             <div class="chart-h"><canvas id="chartDevices"></canvas></div>
           </div>
         </div>
 
+        <div class="chart-card chart-wide reveal">
+          <div class="chart-head">
+            <span class="cap">Geopolitical zones — panel vs census</span>
+            <span class="note">All six zones, with depth in Lagos, Abuja, Kano &amp; Port Harcourt</span>
+          </div>
+          <div class="chart-h"><canvas id="chartRegion"></canvas></div>
+        </div>
+
         <div class="mt-2 reveal">
-          <h3 style="margin-bottom:16px">Panel vs census — age &amp; zones</h3>
+          <div class="chart-head" style="margin-bottom:16px">
+            <span class="cap" style="font-size:.9rem;letter-spacing:0;text-transform:none;font-family:var(--f-head);font-weight:700">Panel vs census — age &amp; zones</span>
+            <span class="note">Index &gt; 100 = panel over-represents that segment</span>
+          </div>
           <div class="table-wrap">
             <table class="fwa-table" id="pvCensusTable">
               <thead><tr><th>Segment</th><th>FWA Panel</th><th>Census (18+)</th><th>Panel index</th></tr></thead>
               <tbody></tbody>
             </table>
           </div>
-          <p class="chart-note"><i class="ti-info-alt"></i> Index &gt; 100 means the panel over-represents that segment vs the adult population — ideal for efficient incidence.</p>
         </div>
       </div>
     </section>

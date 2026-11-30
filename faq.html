@@ -4,14 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FAQ — Fieldwork Africa Nigeria Panel | Clients &amp; Panelists</title>
-  <meta name="description" content="Frequently asked questions about the Fieldwork Africa Nigeria online panel — for clients (sample, quality, feasibility) and for panelists (joining, rewards, privacy).">
+  <meta name="description" content="Everything about the Fieldwork Africa Nigeria online panel — 18 answered questions for clients (sample, quality, pricing, compliance) and panelists (joining, rewards, privacy). Search or browse by audience.">
   <meta property="og:title" content="FAQ — Fieldwork Africa Nigeria Panel">
   <meta property="og:description" content="Answers for clients and panelists about Nigeria's verified online research panel.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="images/photo-hero-lagos.jpg">
+  <meta property="og:image" content="images/photo-hero-abuja.jpg">
   <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="preload" as="font" type="font/woff2" href="css/fonts/inter-latin-400-normal.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="css/fonts/source-serif-4-latin-700-normal.woff2" crossorigin>
   <link rel="stylesheet" href="css/themify-icons.css">
   <link rel="stylesheet" href="css/fwa.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How large is the Fieldwork Africa online panel in Nigeria?","acceptedAnswer":{"@type":"Answer","text":"Our Nigeria panel is a double opt-in community of consumers and professionals across all 36 states and the FCT, refreshed continuously."}},{"@type":"Question","name":"How do I join the panel?","acceptedAnswer":{"@type":"Answer","text":"Membership is free. Register at panel.fieldworkafrica.com, confirm your email (double opt-in), and complete your profile so we can match you to relevant surveys."}},{"@type":"Question","name":"How do you ensure data quality and prevent fraud?","acceptedAnswer":{"@type":"Answer","text":"We apply multi-layer quality control: identity and device verification, IP and geo checks, attention and speeder detection, duplicate screening and post-survey data review."}}]}
+  </script>
 </head>
 <body data-page="faq">
   <a class="skip" href="#main">Skip to content</a>
@@ -56,46 +61,46 @@
     <section class="page-hero">
       <div class="container">
         <nav class="crumbs"><a href="index.html">Home</a><i class="ti-angle-right"></i><span>FAQ</span></nav>
-        <h1>Frequently asked <span class="hl-red">questions</span></h1>
-        <p class="lead">Straight answers for clients planning a study — and for Nigerians joining the panel.</p>
+        <h1>Everything you're <span class="hl-red">wondering</span>, answered</h1>
+        <p class="lead">Straight answers for clients planning a study — and for Nigerians joining the panel. Search below or filter by audience.</p>
       </div>
     </section>
 
-    <!-- ===== CLIENTS ===== -->
-    <section class="section-sm">
+    <!-- ===== SEARCH + PILLS ===== -->
+    <section class="section-sm" style="padding-bottom:20px">
       <div class="container">
-        <div class="sec-head left reveal">
-          <span class="eyebrow">For clients</span>
-          <h2>Sample, quality &amp; feasibility</h2>
-        </div>
-        <div class="faq-wrap reveal" data-faq="clients"></div>
-      </div>
-    </section>
-
-    <!-- ===== PANELISTS ===== -->
-    <section class="section-sm bg-soft" style="padding-bottom:88px">
-      <div class="container">
-        <div class="sec-head left reveal">
-          <span class="eyebrow">For panelists</span>
-          <h2>Joining, rewards &amp; privacy</h2>
-        </div>
-        <div class="faq-wrap reveal" data-faq="panelists"></div>
-        <div class="center mt-2 reveal">
-          <a class="btn btn-red btn-lg" data-fwa-join href="https://panel.fieldworkafrica.com/"><i class="ti-pencil-alt"></i> Join the Panel — It's Free</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== CTA ===== -->
-    <section class="section-sm" style="padding-top:0">
-      <div class="container">
-        <div class="cta-card reveal">
-          <span class="eyebrow">Still curious?</span>
-          <h3>Ask us anything about the Nigeria panel</h3>
-          <div class="cta-row" style="justify-content:center">
-            <a class="btn btn-red btn-lg" href="contact.html">Contact the Team</a>
-            <a class="btn btn-outline btn-lg" href="panel-book.html">Open the Panel Book</a>
+        <div class="faq-tools">
+          <div class="faq-search">
+            <i class="ti-search"></i>
+            <input type="text" id="faqSearch" placeholder="Search a question… e.g. rewards, feasibility, quality, privacy" aria-label="Search questions">
           </div>
+          <div class="faq-pills" role="group" aria-label="Filter questions by audience">
+            <button class="faq-pill active" data-cat="all">All questions <span class="faq-count">18</span></button>
+            <button class="faq-pill" data-cat="clients">For clients <span class="faq-count">9</span></button>
+            <button class="faq-pill" data-cat="panelists">For panelists <span class="faq-count">9</span></button>
+          </div>
+          <p class="faq-meta" id="faqResult"></p>
+        </div>
+
+        <div class="faq-wrap" data-faq="all"></div>
+
+        <p class="faq-empty" id="faqEmpty">No question matches your search — <a href="contact.html">ask us directly</a> and we'll answer within a working day.</p>
+
+        <!-- ===== HELP BAND ===== -->
+        <div class="faq-help">
+          <a class="info-card" href="mailto:mail@fieldworkafrica.com">
+            <span class="icon-badge"><i class="ti-email"></i></span>
+            <div><h4>Still have a question?</h4><p>mail@fieldworkafrica.com — replies within one working day</p></div>
+          </a>
+          <a class="info-card" href="tel:+2348052173740">
+            <span class="icon-badge green"><i class="ti-mobile"></i></span>
+            <div><h4>Prefer to talk?</h4><p>+234 80 52 173740 — Lagos office, Mon–Fri</p></div>
+          </a>
+        </div>
+
+        <div class="center mt-2" style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+          <a class="btn btn-green btn-lg" data-fwa-join href="https://panel.fieldworkafrica.com/"><i class="ti-pencil-alt"></i> Join the Panel — It's Free</a>
+          <a class="btn btn-outline btn-lg" href="panel-book.html">Open the Panel Book</a>
         </div>
       </div>
     </section>
