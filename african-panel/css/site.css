@@ -134,3 +134,48 @@ html { scroll-behavior: smooth; }
 }
 .ap-faq[open] summary::after { content: '\2013'; }
 .ap-faq p { margin: 14px 0 0; color: #5a6f87; }
+
+/* --- Trending Now strip (Insights) --- */
+.ap-trending {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(29, 60, 95, .08);
+  padding: 30px 36px 24px;
+}
+.ap-trending h3 { color: #1d3c5f; font-weight: 700; }
+.ap-trending .item {
+  display: flex;
+  align-items: flex-start;
+  padding: 15px 0;
+  border-bottom: 1px solid #eef1f5;
+}
+.ap-trending .item:last-child { border-bottom: 0; padding-bottom: 0; }
+.ap-rank {
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: #B7000C;
+  line-height: 1;
+  margin-right: 20px;
+  min-width: 36px;
+}
+.ap-trending h4 { margin: 0 0 4px; font-size: 1.03rem; line-height: 1.35; }
+.ap-trending h4 a { color: #1d3c5f; }
+.ap-trending h4 a:hover { color: #B7000C; text-decoration: none; }
+.ap-trending time { color: #8a97a8; font-size: .85rem; }
+
+/* --- Topic filter chips (Insights) --- */
+.ap-topics { margin-bottom: 34px; }
+.ap-topic {
+  display: inline-block;
+  margin: 4px 6px;
+  padding: 9px 22px;
+  background: #fff;
+  border: 2px solid #e3e9f0;
+  border-radius: 45px;
+  color: #1d3c5f;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.ap-topic:hover { border-color: #B7000C; color: #B7000C; }
+.ap-topic.active { background: #B7000C; border-color: #B7000C; color: #fff; }
