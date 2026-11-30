@@ -5,10 +5,10 @@
  */
 
 /* --- Hero: content sits close to the navbar, not floating in dead space --- */
-.gradient-banner { padding: 56px 0 150px; }
+.gradient-banner { padding: 72px 0 150px; }
 .gradient-banner .container .row.align-items-center { align-items: flex-start !important; }
 @media (max-width: 767px) {
-  .gradient-banner { padding: 34px 0 120px; }
+  .gradient-banner { padding: 44px 0 120px; }
 }
 
 /* --- Navbar logo lockup (replaces the old 44px bare mark) --- */
@@ -24,7 +24,25 @@
 .footer-main .block img { height: 46px; width: auto; }
 
 /* --- Hero photo card balance --- */
-.hero-shot { border-radius: 16px; }
+.hero-shot { border-radius: 16px; box-shadow: 0 24px 60px rgba(3, 22, 52, .35); }
 
 /* --- Buttons: slightly larger tap targets in hero --- */
 .gradient-banner .btn-main-md { padding: 15px 32px; }
+
+/* --- Hero secondary (ghost) button --- */
+.btn-hero-ghost {
+  display: inline-block;
+  padding: 14px 32px;
+  border: 2px solid rgba(255, 255, 255, .65);
+  border-radius: 45px;
+  color: #fff;
+  font-weight: 600;
+  margin-left: 10px;
+}
+.btn-hero-ghost:hover { background: #fff; color: #1d3c5f; text-decoration: none; }
+@media (max-width: 767px) {
+  .btn-hero-ghost { margin-left: 0; margin-top: 12px; }
+}
+
+/* --- Smooth in-page scrolling --- */
+html { scroll-behavior: smooth; }
