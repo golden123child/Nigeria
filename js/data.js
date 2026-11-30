@@ -17,7 +17,7 @@ window.FWA_DATA = {
     activePct: 68,               // PLACEHOLDER — % active in last 90 days
     avgSurveysPerMonth: 6,       // PLACEHOLDER — avg surveys completed / panelist / month
     states: 37,                  // 36 states + FCT
-    avgCompletionRate: 92,       // PLACEHOLDER — survey completion rate %
+    avgCompletionRate: 88,       // PLACEHOLDER — survey completion rate %
     doubleOptIn: true
   },
 
@@ -37,13 +37,14 @@ window.FWA_DATA = {
 
   /* ---------- PANEL DEMOGRAPHICS (charts) ------------------ */
   /* panel[] values are ⚠️ PLACEHOLDERS — census[] values are
-     approximate public reference distributions for the online
-     adult population. Replace panel[] with official FWA splits. */
+     approximations of Nigeria's adult (18+) distribution derived
+     from Worldometers age structure. Each array sums to 100.
+     Replace panel[] with official FWA splits. */
   demographics: {
     age: {
       labels: ["18–24", "25–34", "35–44", "45–54", "55+"],
-      panel:  [26, 31, 22, 13, 8],          // ⚠️ PLACEHOLDER
-      census: [19, 20, 15, 10, 9]
+      panel:  [26, 31, 22, 13, 8],          // ⚠️ PLACEHOLDER — sums to 100
+      census: [21, 31, 21, 14, 13]          // adults 18+, Worldometers-derived
     },
     gender: {
       labels: ["Male", "Female"],

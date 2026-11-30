@@ -46,6 +46,14 @@
   /* ---------- sync data.js → DOM (single source of truth) ---------- */
   function syncData() {
     document.querySelectorAll('[data-fwa-join]').forEach(function (a) { a.href = D.links.joinPanel; });
+    // Counters read their values from data.js (single source of truth)
+    function getPath(path) {
+      return path.split('.').reduce(function (o, k) { return o == null ? undefined : o[k]; }, D);
+    }
+    document.querySelectorAll('[data-fwa]').forEach(function (el) {
+      var v = getPath(el.getAttribute('data-fwa'));
+      if (typeof v === 'number') el.setAttribute('data-count-to', v);
+    });
   }
 
   /* ---------- targeting chips ---------- */
