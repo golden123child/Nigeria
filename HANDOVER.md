@@ -43,6 +43,7 @@
 - Home: FAQ section replaced by 4-step process rail + dual mini-CTA; hero raised (58px top padding), photo = photo-hero-abuja.jpg (Pexels, Abuja); join band photo = photo-market-trader.jpg.
 - Panel Book 02·Demographics: KPI strip (size/median age/female %/smartphone %), captioned chart cards, index badges (up/down) in census table.
 - Polish pass: hero tag removed (user), join photo = photo-join-man.jpg (Pexels, man on bench w/ phone), global img height:auto fix, :focus-visible outlines, prefers-reduced-motion support, injected back-to-top button (js/fwa.js), print stylesheet.
+- Type scale tightened (user): body 15.5px, h1 ≤2.85rem, h2 ≤1.95rem, sections 84/62px, buttons/stats/numerals reduced; page height 7315→6633px. Copy sharpened on home/panel-book/why (hero lead, glance lead, join band, coverage lead, page-hero leads).
 
 ## Remaining
 - Swap PLACEHOLDER figures into `js/data.js` when FWA supplies official numbers.
