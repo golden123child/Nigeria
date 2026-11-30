@@ -33,26 +33,12 @@ No markup changes needed — the page re-renders automatically. Keep each array'
 
 ## Deploy
 
-Static site — no build step. Two paths:
+**LIVE:** https://fwa-nigeria-panel.vercel.app (production)
+**Latest branch:** https://fwa-nigeria-panel-git-arena-2f-39b82f-goldens-projects-f135555d.vercel.app
 
-### Path A — one-click (needed for the FIRST deploy only)
-The Vercel project **`fwa-nigeria-panel`** is already created and linked to `golden123child/Nigeria` (branch `arena/2f0439b1-nigeria`).
-The Arena Vercel connector cannot send the `projectSettings` object Vercel requires for a project's **first** API deployment (verified against every payload shape), so the first deploy is one manual action:
+**Auto-deploy is active:** every push to `arena/2f0439b1-nigeria` builds a preview automatically; production deploys are triggered via the Vercel connector (`create_deployment` with `deployment_id`) or from the dashboard. The project's Git integration is linked to `golden123child/Nigeria`.
 
-1. Open https://vercel.com/dashboard → project **fwa-nigeria-panel** → **Deployments → Create Deployment** (or open the project and press **Deploy** / use *Redeploy* from the Git provider tab).
-2. Choose branch `arena/2f0439b1-nigeria`, framework "Other", no build command → Deploy.
-
-Every subsequent deploy can go through the connector (`create_deployment` with `deployment_id` or via Git).
-Note: your account has Vercel Authentication (SSO) on preview URLs — disable it under Project → Settings → Deployment Protection if the review link should be public.
-
-`scripts/build-vercel.py` produces `vercel-dist/index.html` — a deployable shell whose assets (CSS/JS/fonts/images) are served from the GitHub branch raw URLs, so the deployed page runs the exact committed code. For a fully first-party production deployment, connect the repo in the Vercel UI instead (Import Git Repository) — then Vercel serves everything itself.
-
-### Path B — CLI
-```bash
-npx vercel --prod   # from the repo root
-```
-
-The live preview in this session serves the same files on port 8080.
+Note: the Vercel project has **Vercel Authentication** enabled for `*.vercel.app` URLs (default). To let stakeholders view without logging into Vercel, disable it under **Project → Settings → Deployment Protection**, or add a custom domain (custom domains are exempt).
 
 ## QA performed
 
