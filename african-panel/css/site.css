@@ -179,3 +179,16 @@ html { scroll-behavior: smooth; }
 }
 .ap-topic:hover { border-color: #B7000C; color: #B7000C; }
 .ap-topic.active { background: #B7000C; border-color: #B7000C; color: #fff; }
+
+/* --- Numbered milestone tiles --- */
+.ap-num {
+  display: inline-block;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #B7000C;
+  line-height: 1;
+}
+.ap-num + h4 { margin-top: 10px; }
+
+/* --- "What happens next" tiles on contact --- */
+.ap-next .ap-stat { padding: 26px 16px; }
