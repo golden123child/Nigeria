@@ -192,3 +192,13 @@ html { scroll-behavior: smooth; }
 
 /* --- "What happens next" tiles on contact --- */
 .ap-next .ap-stat { padding: 26px 16px; }
+
+/* --- Big stat figures in number tiles --- */
+.ap-stat .ap-big {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #1d3c5f;
+  line-height: 1.1;
+  margin: 4px 0 0;
+}
+.ap-stat .ap-big + h4 { margin-top: 10px; }
