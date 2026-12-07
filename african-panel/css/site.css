@@ -418,3 +418,115 @@ ul.post-tag li img {
 
 /* v14b: keep the What-We-Do split panel edge-flush */
 .service .service-thumb.left img { margin-left: 0; }
+
+/* =====================================================================
+   v15 — Links that lead somewhere, closer logo, 5-star finish
+   ===================================================================== */
+
+/* ---- Sticky navbar with quiet shadow ---- */
+.main-nav {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  box-shadow: 0 2px 14px rgba(23, 35, 55, 0.08);
+}
+
+/* ---- Logo pulled toward the left edge: wider nav row, slight brand overhang (desktop) ---- */
+@media (min-width: 1200px) {
+  .main-nav .container { max-width: 1280px; }
+  .main-nav .navbar-brand { margin-left: -12px; }
+}
+
+/* ---- Real-questions chips are now links ---- */
+a.ap-pay {
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.22s ease, box-shadow 0.22s ease,
+              border-color 0.22s ease, color 0.22s ease, background 0.22s ease;
+}
+a.ap-pay:hover, a.ap-pay:focus-visible {
+  border-color: #B7000C;
+  background: #fff;
+  color: #B7000C;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(183, 0, 12, 0.14);
+  text-decoration: none;
+}
+a.ap-pay:hover i { transform: scale(1.12); }
+.ap-pay i { transition: transform 0.22s ease; }
+
+/* ---- Home tiles: gentle lift on hover ---- */
+.ap-stat {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.ap-stat:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 34px rgba(23, 35, 55, 0.13);
+}
+.ap-city {
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+.ap-city:hover {
+  transform: translateY(-3px);
+  border-color: rgba(183, 0, 12, 0.45);
+  box-shadow: 0 8px 18px rgba(23, 35, 55, 0.10);
+}
+
+/* ---- FAQ items: soft hover ---- */
+details.ap-faq {
+  transition: box-shadow 0.22s ease, border-color 0.22s ease;
+}
+details.ap-faq:hover {
+  border-color: rgba(183, 0, 12, 0.45);
+  box-shadow: 0 8px 20px rgba(23, 35, 55, 0.09);
+}
+
+/* ---- Back-to-top: round, on-brand ---- */
+.scroll-top-to {
+  width: 42px;
+  height: 42px;
+  line-height: 42px;
+  border-radius: 50%;
+  box-shadow: 0 8px 20px rgba(23, 35, 55, 0.22);
+}
+.scroll-top-to:hover { background: #B7000C; }
+
+/* ---- Section titles: small brand-red overline accent ---- */
+.section-title h2 {
+  position: relative;
+  padding-top: 20px;
+}
+.section-title h2::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 46px;
+  height: 4px;
+  border-radius: 2px;
+  background: #B7000C;
+}
+
+/* ---- Service icons wake up on hover ---- */
+.service .service-item { transition: transform 0.22s ease; }
+.service .service-item:hover { transform: translateY(-4px); }
+.service .service-item:hover i { color: #B7000C; }
+.service .service-item i { transition: color 0.22s ease, transform 0.22s ease; }
+.service .service-item:hover i { transform: scale(1.12); }
+
+/* ---- Brand selection color ---- */
+::selection { background: #B7000C; color: #fff; }
+
+/* ---- Clip decorative shapes that overhang the viewport (keeps sticky nav working) ---- */
+body {
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+/* v15c: cap feature imagery + root-level overflow clip */
+.image-content img { max-width: 100%; height: auto; }
+html {
+  overflow-x: hidden;
+  overflow-x: clip;
+}
