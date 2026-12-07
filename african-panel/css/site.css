@@ -676,3 +676,112 @@ details.ap-faq { box-shadow: 0 4px 14px rgba(23, 35, 55, 0.06); }
 /* ---- Strip breathing room + red service icons (accent unification) ---- */
 .ap-dark-strip { padding: 30px 0 36px; }
 .service .service-item i { color: #B7000C !important; }
+
+/* =====================================================================
+   v17 — About / Insights / Contact depth pass
+   ===================================================================== */
+
+/* ---- Page-title band: navy welcome mat on every main page ---- */
+.page-title {
+  position: relative;
+  overflow: hidden;
+  padding: 64px 0 58px;
+  background: linear-gradient(135deg, #122545 0%, #1d3c5f 72%, #16324f 100%);
+}
+.page-title::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1.2px, transparent 1.3px);
+  background-size: 26px 26px;
+  opacity: 0.5;
+  pointer-events: none;
+}
+.page-title h1 {
+  color: #fff;
+  font-weight: 700;
+  position: relative;
+  padding-top: 18px;
+}
+.page-title h1::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 46px;
+  height: 4px;
+  border-radius: 2px;
+  background: #B7000C;
+}
+.page-title p { color: rgba(255, 255, 255, 0.82); position: relative; }
+
+/* ---- About: statement quotes band on navy ---- */
+.quotes.ap-dark h2 { color: #fff; }
+.quotes.ap-dark p, .quotes.ap-dark .text-muted { color: rgba(255, 255, 255, 0.75) !important; }
+.quotes.ap-dark .slick-dots li button {
+  background-color: rgba(255, 255, 255, 0.45) !important;
+  border-radius: 50%;
+}
+.quotes.ap-dark .slick-dots li.slick-active button { background-color: #B7000C !important; }
+
+/* ---- About: closing CTA on brand-red gradient ---- */
+.cta-hire.bg-blue { position: relative; overflow: hidden; }
+.cta-hire.bg-blue::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1.2px, transparent 1.3px);
+  background-size: 24px 24px;
+  opacity: 0.4;
+  pointer-events: none;
+}
+.cta-hire.bg-blue h2, .cta-hire.bg-blue p { color: #fff !important; }
+.cta-hire.bg-blue .btn-main-md { position: relative; }
+
+/* ---- Stat tiles: defined edges on white sections ---- */
+.ap-stat { border: 1px solid #e9edf4; }
+
+/* ---- Contact: contact cards + framed map ---- */
+.address .block .address-block {
+  background: #fff;
+  border: 1px solid #e9edf4;
+  border-radius: 14px;
+  padding: 26px 20px;
+  box-shadow: 0 8px 22px rgba(23, 35, 55, 0.07);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.address .block .address-block:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(23, 35, 55, 0.12);
+}
+.address .block .address-block .icon i {
+  background: rgba(183, 0, 12, 0.09);
+  color: #B7000C;
+}
+.address iframe {
+  border-radius: 14px;
+  border: 1px solid #e9edf4;
+  box-shadow: 0 14px 36px rgba(23, 35, 55, 0.14);
+  min-height: 400px !important;
+}
+
+/* ---- Insights: featured card and trending panel get definition ---- */
+.featured-article article.featured {
+  background: #fff;
+  border: 1px solid #e9edf4;
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(23, 35, 55, 0.08);
+  overflow: hidden;
+}
+.ap-trending {
+  background: #fff;
+  border: 1px solid #e9edf4;
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(23, 35, 55, 0.08);
+  padding: 26px 28px;
+}
+
+/* ---- Back-to-top: fully on-brand ---- */
+.scroll-top-to { background: #B7000C !important; }
+.scroll-top-to:hover { background: #8F000A !important; }
